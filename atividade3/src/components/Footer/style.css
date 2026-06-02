@@ -1,0 +1,15 @@
+.footer-container {
+    background-color: #111111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 4px solid #e21a22;
+    font-size: 0.9rem;
+}
+
+.footer-sub {
+    color: #e21a22;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
