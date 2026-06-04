@@ -62,8 +62,55 @@ body {
   background-color: #ffeef2; /* Fundo Rosa Claro */
 }
 
-.section-dad {
-  background-color: #e3f2fd; /* Fundo Azul Claro */
+/* CONTEXTO DA SEÇÃO PAI (E MÃE) */
+.tribute-section {
+  display: flex;
+  flex-direction: column; /* Coloca o texto em cima e a imagem embaixo */
+  align-items: center;    /* Centraliza tudo na horizontal */
+  justify-content: center;
+  padding: 40px 20px;
+  max-width: 800px;       /* Limita a largura máxima da seção */
+  margin: 0 auto;         /* Centraliza a seção inteira na tela */
+  text-align: center;     /* Centraliza os textos */
+}
+
+/* O CARD DE TEXTO */
+.section-card {
+  margin-bottom: 25px;    /* Espaço entre o texto e a foto */
+  max-width: 600px;
+}
+
+.section-card h2 {
+  color: #2c3e35;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+.section-card p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* CONTAINER DA IMAGEM (O segredo para diminuir e centralizar) */
+.imagem-pai, .imagem-mae {
+  width: 100%;
+  max-width: 400px;
+  height: 400px;          /
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* A FOTO EM SI */
+.section-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Encaixa a foto perfeitamente sem distorcer as pessoas */
+  object-position: center top; /* Foca mais na parte de cima da foto (nos rostos) */
 }
 
 /* Container Grid para colocar Texto e Imagem lado a lado */
@@ -147,9 +194,84 @@ body {
   font-weight: 500;
 }
 
-.imagem-mae {
-  flex: 1;
-  min-width: 280px;
+.gallery-item {
+  background-color: #eee;
+  height: 200px;
+  width: 50%;
+  object-fit: cover;
   display: flex;
-  
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 10px;
+  border: 2px dashed #ccc;
+  color: #666;
+  font-weight: 500;
+  padding-left: 10px;
 }
+./* GALERIA DE MEMÓRIAS - ALINHAMENTO CORRETO */
+.gallery-section {
+  padding: 60px 8%;
+  text-align: center;
+  background-color: #fcfdfc;
+}
+
+.gallery-section h2 {
+  margin-bottom: 35px;
+  color: #2c3e35;
+  font-size: 28px;
+}
+
+/* Força os 3 quadrados a ficarem lado a lado de forma simétrica */
+.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* O Quadrado de cada memória */
+.gallery-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #eaeaea;
+}
+
+/* Força a imagem a ficar em um quadrado controlado */
+.gallery-image-wrapper {
+  width: 100%;
+  height: 200px; /* Altura limite do quadrado da imagem */
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Faz a imagem preencher o espaço sem esticar ou quebrar o layout */
+.gallery-img-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta centralizando o foco da foto */
+  display: block;
+}
+
+/* Texto abaixo da foto perfeitamente alinhado */
+.gallery-caption {
+  font-size: 16px;
+  font-weight: 600;
+  color: #455a50;
+  padding-top: 5px;
+}
+
+/* Responsividade: vira uma coluna só em telas de celular */
+@media (max-width: 768px) {
+  .grid-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
